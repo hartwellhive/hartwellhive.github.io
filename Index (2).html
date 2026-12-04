@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hartwell Hive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, neighbourly, practical — the school gate, not a marketplace
+   IDEA: Hartwell Hive — a honeycomb of local skills; light hex pattern, hexagon tiles, one small bee
+   PICTURE: the live wall of cards itself, straight under a compact masthead
+   COLOUR and TYPE: school navy field + sky-blue/red swoosh from the uniform crest + white cards; Young Serif titles, Figtree body
+   LAYOUT: masthead band → sticky search/chips → card grid; slide-up sheet for "List your business" */
+/* BRAND: school navy, sky blue, red */
+:root{color-scheme:light dark;
+  --brand:light-dark(#1f2163,#8fb3e0);--on-brand:light-dark(#fff,#0c0d2a);--brand-ink:#fff;--accent:#b0312c;--sky:#8fb3e0;
+  --bg:light-dark(#f1f4fa,#0c0d2a);--card:light-dark(#fff,#16184a);--ink:light-dark(#121433,#eef0ff);
+  --muted:light-dark(#5a5f86,#a9aed8);--line:light-dark(#dfe3f7,#2a2f63);--field:light-dark(#fff,#10133a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);position:relative;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+body::before{content:'';position:absolute;inset:0 0 auto;height:clamp(440px,60vh,520px);z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v32' fill='none' stroke='%238fb3e0' stroke-opacity='.16' stroke-width='1'/%3E%3C/svg%3E") top center;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{background:#1f2163 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 0v32' fill='none' stroke='%238fb3e0' stroke-opacity='.16' stroke-width='1.5'/%3E%3C/svg%3E");color:var(--brand-ink);padding:28px 0 92px;position:relative;overflow:hidden}
+:root[data-theme=dark] .mast{background-color:#17184d}
+.mast .wrap{display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap;position:relative}
+.eyebrow{font-weight:600;opacity:.85;margin:0 0 6px}
+.mast h1{font-size:clamp(36px,6.5vw,56px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bee{width:clamp(48px,7vw,64px);height:auto;flex:none}
+.mast p.tag{margin:10px 0 0;max-width:46ch;opacity:.92;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;font-weight:700;text-decoration:none}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 3px 0 #7a1f1b}
+.btn-accent:active{transform:translateY(2px);box-shadow:0 1px 0 #7a1f1b}
+.swoosh{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:84px;pointer-events:none}
+</style>
+<header class="mast">
+  <svg class="swoosh" viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C300 70 700 10 1200 0 L1200 30 C720 36 320 92 0 78 Z" fill="#8fb3e0"/><path d="M0 70 C320 88 720 30 1200 24 L1200 48 C740 54 340 100 0 92 Z" fill="#b0312c"/><path d="M0 84 C330 96 760 52 1200 46 L1200 84 Z" fill="var(--bg)"/></svg>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" id="school">Community Directory</p>
+      <h1><span id="title">Hartwell Hive</span><svg class="bee" viewBox="0 0 64 40" aria-hidden="true"><path d="M2 34c8-2 12-10 20-10" fill="none" stroke="#8fb3e0" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/><ellipse cx="38" cy="12" rx="7" ry="9" fill="#cfe0f5" opacity=".85" transform="rotate(-20 38 12)"/><ellipse cx="47" cy="12" rx="6" ry="8" fill="#cfe0f5" opacity=".7" transform="rotate(20 47 12)"/><ellipse cx="42" cy="25" rx="13" ry="9" fill="#f5b82e"/><path d="M38 17v16M45 17v16" stroke="#1f2163" stroke-width="3.5"/><circle cx="54" cy="24" r="4.5" fill="#1f2163"/></svg></h1>
+      <p class="tag" id="tagline">Where our school families share their skills and businesses. Find the plumber, tutor or cake maker you need, close to home.</p>
+    </div>
+    <button class="btn btn-accent" id="openAdd" type="button">+ List your business</button>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;margin-top:-34px}
+.bar .inner{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 30px -18px rgba(20,30,90,.45)}
+.search{display:flex;align-items:center;gap:10px;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px}
+.search:focus-within{border-color:var(--brand)}
+.search input{border:0;background:none;outline:none;flex:1;font-size:16px;min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:none;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.count{color:var(--muted);font-size:14px;margin:18px 2px 10px}
+</style>
+<div class="bar"><div class="wrap"><div class="inner">
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search e.g. piano, electrician, Glen Iris" aria-label="Search the directory"></label>
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter by category"></div>
+</div></div></div>
+
+<style>
+main{padding-bottom:40px}
+.demo{font-size:13px;color:var(--muted);margin:14px 2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:12px;align-items:center}
+.mono{flex:none;width:50px;height:46px;clip-path:polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0 50%);display:grid;place-items:center;font-family:"Young Serif",Georgia,serif;font-size:22px;color:#fff}
+.cat{font-size:13px;font-weight:700;color:light-dark(var(--t),color-mix(in srgb,var(--t) 45%,#fff))}
+.card h3{font-size:21px}
+.who{font-size:14px;color:var(--muted);margin:2px 0 0}
+.desc{margin:0}
+.meta span{display:inline-flex;gap:4px;align-items:center}.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.offer{background:color-mix(in srgb,#f5b82e 26%,transparent);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.act{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;max-width:100%}
+.act span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act:hover{border-color:var(--brand)}
+.act.pri{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.empty{text-align:center;padding:48px 16px;color:var(--muted)}
+.empty h3{color:var(--ink);font-size:24px;margin-bottom:8px}
+.load{padding:48px 0;text-align:center;color:var(--muted)}
+</style>
+<main class="wrap">
+  <p class="demo" id="demoNote" hidden>Preview with made-up sample listings.</p>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"><p class="load">Loading the directory…</p></div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+footer p{margin:0 0 8px;max-width:75ch}
+footer a{color:var(--brand)}
+</style>
+<footer><div class="wrap">
+  <p>Listings are added by members of our school community. The school and Friends of Hartwell don't endorse or check any business listed, so please make your own enquiries (licences, insurance, Working with Children Checks) before hiring.</p>
+  <p style="font-size:13px;opacity:.7">Version 12 (4 Dec)</p>
+  <p id="contactLine" hidden>Want to change or remove your listing? Email <a id="contactMail" href="#"></a>.</p>
+</div></footer>
+
+<style>
+.scrim{display:none}
+.sheet{display:none;position:relative;z-index:6;width:min(680px,calc(100% - 2*max(4vw,16px)));margin:-34px auto 40px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px max(4vw,18px) 28px;box-shadow:0 10px 30px -18px rgba(20,30,90,.45)}
+.sheet.on{display:block;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+body.adding .bar,body.adding main{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;margin:-6px 0 6px -4px;border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer}.back:hover{text-decoration:underline}.cancel{display:flex;margin:10px auto 0}
+.sh{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:6px}
+.sh h2{font-size:30px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:22px;flex:none}
+.lead{color:var(--muted);margin:0 0 16px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;font-size:15px;margin-bottom:8px;color:var(--brand)}
+.f{margin-bottom:12px}
+.f label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.f small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.f input,.f select,.f textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:10px 12px;font-size:16px}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--brand);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.chk{display:flex;gap:10px;align-items:start;margin-bottom:10px;font-size:15px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--brand)}
+.req{color:var(--accent)}
+.err{background:#ffe3ea;color:#8a1035;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.hp{position:absolute;left:-9999px}
+.done{text-align:center;padding:24px 0}
+.done .tick{width:80px;height:72px;margin:0 auto 14px;clip-path:polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0 50%);background:#f5b82e;display:grid;place-items:center}
+.done h2{font-size:30px;margin-bottom:8px}
+.done p{color:var(--muted);max-width:40ch;margin:0 auto 18px}
+.btn-pri{background:var(--brand);color:var(--on-brand);width:100%;justify-content:center}
+.btn-pri[disabled]{opacity:.6;cursor:wait}
+</style>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div id="formView">
+    <button class="back" type="button" data-close>← Back to the directory</button>
+    <div class="sh"><h2 id="sheetTitle">Join the hive</h2><button class="x" type="button" data-close aria-label="Back to the directory">×</button></div>
+    <p class="lead" id="formLead">Share what you do with our school community. A committee member checks each listing before it goes live.</p>
+    <form id="form" novalidate>
+      <div class="err" id="err" hidden></div>
+      <fieldset><legend>About the business</legend>
+        <div class="f"><label for="business">Business or service name <span class="req">*</span></label><input id="business" name="business" maxlength="80" required placeholder="e.g. Bright Sparks Electrical"></div>
+        <div class="f"><label for="category">Category <span class="req">*</span></label><select id="category" name="category" required></select><small id="catNote" hidden>Babysitting and childcare listings need a current Working with Children Check (tick the box below). The committee may ask to see it.</small></div>
+        <div class="f"><label for="description">What do you offer? <span class="req">*</span></label><textarea id="description" name="description" maxlength="400" required placeholder="A few sentences: what you do, who it suits, when you're available."></textarea><small><span id="dc">0</span>/400</small></div>
+        <div class="f"><label for="area">Area you cover</label><input id="area" name="area" maxlength="60" placeholder="e.g. Camberwell, Glen Iris & nearby, or online"></div>
+        <div class="f"><label for="offer">Special offer for school families</label><input id="offer" name="offer" maxlength="100" placeholder="e.g. 10% off your first booking"><small>Optional, but people love it.</small></div>
+      </fieldset>
+      <fieldset><legend>About you</legend>
+        <div class="row2">
+          <div class="f"><label for="name">Your name <span class="req">*</span></label><input id="name" name="name" maxlength="60" required autocomplete="name"></div>
+          <div class="f"><label for="connection">Connection to the school</label><input id="connection" name="connection" maxlength="60" placeholder="e.g. Parent, staff, grandparent"><small>Please don't include children's names.</small></div>
+        </div>
+        <label class="chk"><input type="checkbox" name="wwcc" id="wwcc"> I hold a current Working with Children Check</label>
+      </fieldset>
+      <fieldset><legend>How people contact you <span class="req">*</span></legend>
+        <p class="lead" style="margin:-4px 0 10px;font-size:14px">At least one. Everything you enter here is shown publicly.</p>
+        <div class="row2">
+          <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel"></div>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="80" autocomplete="email"></div>
+          <div class="f"><label for="website">Website</label><input id="website" name="website" maxlength="120" placeholder="example.com.au" inputmode="url"></div>
+          <div class="f"><label for="instagram">Instagram</label><input id="instagram" name="instagram" maxlength="40" placeholder="@handle"></div>
+        </div>
+      </fieldset>
+      <input class="hp" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="chk"><input type="checkbox" id="consent" required> I'm happy for these details to be publicly visible in the directory, and the information is accurate. <span class="req">*</span></label>
+      <button class="btn btn-pri" id="submitBtn" type="submit">Submit listing</button>
+      <button class="back cancel" type="button" data-close>Cancel and go back</button>
+    </form>
+  </div>
+  <div id="doneView" class="done" hidden>
+    <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+    <h2>Welcome to the hive!</h2>
+    <p id="doneMsg">Your listing has been sent for a quick check. It'll appear in the directory once approved, usually within a few days.</p>
+    <button class="btn btn-accent" type="button" data-close>Back to the directory</button>
+  </div>
+</section>
+
+<script>
+window.addEventListener('error',function(e){var b=document.getElementById('jsErr');if(!b){b=document.createElement('div');b.id='jsErr';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#ffe3ea;color:#8a1035;padding:12px;border-radius:10px;font:14px system-ui';document.body.appendChild(b)}b.textContent='Page error (please screenshot for JK): '+e.message+' [line '+e.lineno+']'});
+</script>
+<script>
+{
+const DEFAULTS = {
+  schoolName:'Community Directory', title:'Hartwell Hive',
+  tagline:'Where our school families share their skills and businesses. Find the plumber, tutor or cake maker you need, close to home.',
+  contactEmail:'', requireApproval:true,
+  categories:['Trades & repairs','Home, garden & pets','Babysitting & childcare','Tutoring & lessons','Kids classes & activities','Health & wellbeing','Fitness & personal training','Beauty & hair','Food & catering','Parties & events','Creative & photography','Handmade, gifts & shops','Professional services','Tech & IT help','Cars & bikes','Other']
+};
+const DEMO = [
+  {business:'Bright Sparks Electrical',name:'Dan Kowalski',connection:'Parent, Grade 4',category:'Trades & repairs',description:'Licensed electrician for repairs, lighting upgrades, safety switches and EV chargers. Happy to quote on small jobs.',area:'Inner east',phone:'0400 111 222',email:'',website:'brightsparks.example.com',instagram:'',offer:'Free safety check with any job',wwcc:false},
+  {business:'Piano with Priya',name:'Priya Raman',connection:'Parent, Prep & Grade 3',category:'Tutoring & lessons',description:'Gentle, fun piano lessons for ages 5+. Beginners welcome, AMEB prep available. Weekday afternoons at home or yours.',area:'Within 5 km of school',phone:'',email:'priya@example.com',website:'',instagram:'pianowithpriya',offer:'First lesson free',wwcc:true},
+  {business:'Crumb & Co Cakes',name:'Leah Martin',connection:'Parent, Grade 1',category:'Food & catering',description:'Custom birthday cakes, cupcakes and grazing boxes. Can do gluten-free and nut-free. One week notice please.',area:'Pick-up near school',phone:'0411 333 444',email:'',website:'',instagram:'crumbandco.cakes',offer:'',wwcc:false},
+  {business:'Little Movers Dance',name:'Sophie Nguyen',connection:'Staff (Wednesdays)',category:'Kids classes & activities',description:'Creative movement and junior jazz for ages 4 to 10, Saturday mornings at the community hall. Term-based enrolment.',area:'Community hall',phone:'',email:'hello@littlemovers.example.com',website:'littlemovers.example.com',instagram:'',offer:'Sibling discount 15%',wwcc:true},
+  {business:'Fix-It Frank',name:'Frank D\'Souza',connection:'Grandparent',category:'Trades & repairs',description:'Handyman for the little jobs: flat-pack, shelves, door handles, leaking taps, fence palings. Retired builder, no job too small.',area:'Local suburbs',phone:'0422 555 666',email:'',website:'',instagram:'',offer:'',wwcc:false},
+  {business:'Calm Body Physio',name:'Amira Haddad',connection:'Parent, Grade 6',category:'Health & wellbeing',description:'Sports and women\'s health physiotherapy. Weekend and after-school appointments available. Health fund rebates.',area:'Clinic on Burke Rd',phone:'03 9000 1111',email:'',website:'calmbodyphysio.example.com',instagram:'',offer:'',wwcc:false},
+  {business:'Sunny Side Photography',name:'Tom Brennan',connection:'Parent, Grade 2',category:'Creative & photography',description:'Relaxed family portraits in parks and at home, plus headshots for small businesses. Natural light, no stiff poses.',area:'Melbourne-wide',phone:'',email:'tom@example.com',website:'',instagram:'sunnyside.photo',offer:'$50 off family sessions',wwcc:false},
+  {business:'Numbers Sorted Bookkeeping',name:'Grace Liu',connection:'Parent, Grade 5',category:'Professional services',description:'BAS, payroll and Xero setup for sole traders and small businesses. Friendly help if your books have got away from you.',area:'Online',phone:'',email:'grace@example.com',website:'numberssorted.example.com',instagram:'',offer:'',wwcc:false},
+  {business:'Happy Paws Walking',name:'Isla Barker',connection:'Parent, Grade 3',category:'Home, garden & pets',description:'Dog walking and drop-in visits while you\'re at work or away. Small groups only, fully insured.',area:'Walkable from school',phone:'0433 777 888',email:'',website:'',instagram:'happypaws.walks',offer:'First walk free',wwcc:false},
+  {business:'Evening Babysitting with Mia',name:'Mia Sorensen',connection:'Former student, uni student',category:'Babysitting & childcare',description:'Reliable evening and weekend babysitting. First aid certified, studying early childhood teaching. Happy to do bedtime routines and school holiday days.',area:'Local suburbs',phone:'0444 999 000',email:'',website:'',instagram:'',offer:'',wwcc:true},
+  {business:'Sparkle Faces',name:'Rosa Bianchi',connection:'Parent, Grade 2',category:'Parties & events',description:'Face painting and glitter tattoos for birthday parties, school events and festivals. Hygienic, skin-safe paints.',area:'Melbourne-wide',phone:'',email:'rosa@example.com',website:'',instagram:'sparklefaces.mel',offer:'10% off Hartwell parties',wwcc:true},
+  {business:'Maths Made Easy',name:'Ben Okafor',connection:'Parent, Grade 6',category:'Tutoring & lessons',description:'One-on-one maths tutoring for Grades 3 to 8, including selective-entry prep. Patient, practical, confidence-first.',area:'Online or local library',phone:'',email:'ben@example.com',website:'',instagram:'',offer:'',wwcc:true}
+];
+const COLOURS={'Trades & repairs':'#1f2163','Home, garden & pets':'#237a35','Babysitting & childcare':'#c2255c','Tutoring & lessons':'#1971c2','Kids classes & activities':'#c4470a','Health & wellbeing':'#0b7285','Fitness & personal training':'#c92a2a','Beauty & hair':'#a61e8d','Food & catering':'#946200','Parties & events':'#7048e8','Creative & photography':'#5c7a0a','Handmade, gifts & shops':'#7a4b2a','Professional services':'#343a40','Tech & IT help':'#3b5bdb','Cars & bikes':'#862e9c','Other':'#6c757d'};
+const SPARE=['#087f5b','#d6336c','#4263eb','#a61e4d'];
+const SITTING='Babysitting & childcare';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API_URL='https://script.google.com/macros/s/AKfycbw5NJgtgUx2jYEhJV4AhKVQqiz4xQTIKFmp_KEHAYIZNdqrwBg9xe0ZaknkZAzM58Gq/exec';
+const isGAS=typeof google!=='undefined'&&google.script&&google.script.run;
+const isLive=!isGAS&&!/claude|anthropic/.test(location.hostname);
+let cfg=DEFAULTS,items=[],cat='All';
+
+function url(w){w=String(w).trim();if(!w)return'';if(!/^https?:\/\//i.test(w))w='https://'+w;return /^https?:\/\/[^\s]+\.[^\s]+/.test(w)?w:''}
+function ig(h){h=String(h).trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/\/.*$/,'');return /^[\w.]{1,30}$/.test(h)?h:''}
+function tone(c){if(COLOURS[c])return COLOURS[c];const i=Math.max(0,cfg.categories.indexOf(c));return SPARE[i%SPARE.length]}
+
+function init(data){
+  cfg=Object.assign({},DEFAULTS,data.config||{});items=data.listings||[];
+  $('#school').textContent=cfg.schoolName;$('#title').textContent=cfg.title;$('#tagline').textContent=cfg.tagline;
+  document.title=cfg.title;
+  if(cfg.contactEmail){$('#contactLine').hidden=false;const a=$('#contactMail');a.textContent=cfg.contactEmail;a.href='mailto:'+cfg.contactEmail}
+  if(!cfg.requireApproval){$('#formLead').textContent='Share what you do with our school community. Your listing appears straight away.';$('#doneMsg').textContent='Your listing is now live in the directory.'}
+  $('#category').innerHTML='\x3coption value="">Choose one…\x3c/option>'+cfg.categories.map(c=>`\x3coption>${esc(c)}\x3c/option>`).join('');
+  renderChips();render();
+}
+function renderChips(){
+  const used=['All',...cfg.categories.filter(c=>items.some(i=>i.category===c))];
+  $('#chips').innerHTML=used.map(c=>`\x3cbutton class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}\x3c/button>`).join('');
+}
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  const list=items.filter(i=>(cat==='All'||i.category===cat)&&(!q||[i.business,i.name,i.description,i.category,i.area,i.connection].join(' ').toLowerCase().includes(q)));
+  $('#count').textContent=items.length?`${list.length} of ${items.length} listing${items.length===1?'':'s'}${cat!=='All'?' in '+cat:''}`:'';
+  if(!items.length){$('#grid').innerHTML=`\x3cdiv class="empty" style="grid-column:1/-1">\x3ch3>The hive is quiet\x3c/h3>\x3cp>No one has listed yet. Got a business or skill to share? Be the first.\x3c/p>\x3c/div>`;return}
+  if(!list.length){$('#grid').innerHTML=`\x3cdiv class="empty" style="grid-column:1/-1">\x3ch3>No matches\x3c/h3>\x3cp>Try a different word or category. Know someone who does this? Ask them to list here.\x3c/p>\x3c/div>`;return}
+  $('#grid').innerHTML=list.map(i=>{
+    const w=url(i.website),h=ig(i.instagram),t=tone(i.category);
+    const acts=[
+      i.phone?`\x3ca class="act pri" href="tel:${esc(String(i.phone).replace(/[^\d+]/g,''))}" target="_top">\x3csvg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">\x3cpath d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>\x3c/svg> \x3cspan>${esc(i.phone)}\x3c/span>\x3c/a>`:'',
+      i.email?`\x3ca class="act${i.phone?'':' pri'}" href="mailto:${esc(i.email)}" target="_top">\x3csvg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">\x3crect x="3" y="5" width="18" height="14" rx="2"/>\x3cpath d="m3 7 9 6 9-6"/>\x3c/svg> \x3cspan>${esc(i.email)}\x3c/span>\x3c/a>`:'',
+      w?`\x3ca class="act" href="${esc(w)}" target="_blank" rel="noopener">Website\x3c/a>`:'',
+      h?`\x3ca class="act" href="https://instagram.com/${esc(h)}" target="_blank" rel="noopener">@${esc(h)}\x3c/a>`:''
+    ].join('');
+    const who=[i.name,i.connection].filter(Boolean).map(esc).join(' · ');
+    const meta=[i.area?`\x3csvg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">\x3cpath d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>\x3ccircle cx="12" cy="9.5" r="2.5"/>\x3c/svg> ${esc(i.area)}`:'',i.wwcc?'✔ WWCC (self-declared)':''].filter(Boolean).map(m=>`\x3cspan>${m}\x3c/span>`).join('');
+    return `\x3carticle class="card">
+      \x3cdiv class="top">\x3cdiv class="mono" style="background:${t}">${esc((i.business||'?').trim().charAt(0).toUpperCase())}\x3c/div>
+        \x3cdiv>\x3cdiv class="cat" style="--t:${t}">${esc(i.category)}\x3c/div>\x3ch3>${esc(i.business)}\x3c/h3>\x3c/div>\x3c/div>
+      ${who?`\x3cp class="who">${who}\x3c/p>`:''}
+      \x3cp class="desc">${esc(i.description)}\x3c/p>
+      ${meta?`\x3cdiv class="meta">${meta}\x3c/div>`:''}
+      ${i.offer?`\x3cdiv class="offer">★ ${esc(i.offer)}\x3c/div>`:''}
+      \x3cdiv class="acts">${acts}\x3c/div>\x3c/article>`}).join('');
+}
+
+const sheet=$('#sheet'),scrim=$('#scrim');
+function openSheet(){$('#formView').hidden=false;$('#doneView').hidden=true;document.body.classList.add('adding');sheet.classList.add('on');sheet.setAttribute('aria-hidden','false');try{sheet.scrollIntoView({block:'start'})}catch(e){}setTimeout(()=>$('#business').focus({preventScroll:true}),100)}
+function closeSheet(){sheet.classList.remove('on');document.body.classList.remove('adding');sheet.setAttribute('aria-hidden','true');try{$('.mast').scrollIntoView({block:'start'})}catch(e){}$('#openAdd').focus({preventScroll:true})}
+
+$('#openAdd').addEventListener('click',openSheet);
+scrim.addEventListener('click',closeSheet);
+sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;renderChips();render()});
+$('#q').addEventListener('input',render);
+$('#category').addEventListener('change',e=>$('#catNote').hidden=e.target.value!==SITTING);
+$('#description').addEventListener('input',e=>$('#dc').textContent=e.target.value.length);
+
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,d=Object.fromEntries(new FormData(f));d.wwcc=$('#wwcc').checked;
+  const errs=[];
+  if(!d.business.trim())errs.push('business name');
+  if(!d.category)errs.push('category');
+  if(!d.description.trim())errs.push('what you offer');
+  if(!d.name.trim())errs.push('your name');
+  if(![d.phone,d.email,d.website,d.instagram].some(v=>v&&v.trim()))errs.push('at least one contact method');
+  if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()))errs.push('a valid email');
+  if(d.website&&!url(d.website))errs.push('a valid website');
+  if(d.instagram&&!ig(d.instagram))errs.push('a valid Instagram handle');
+  if(d.category===SITTING&&!d.wwcc)errs.push('a current Working with Children Check (required for babysitting & childcare)');
+  if(!$('#consent').checked)errs.push('your OK to show these details publicly');
+  const box=$('#err');
+  if(errs.length){box.textContent='Please add: '+errs.join(', ')+'.';box.hidden=false;box.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  box.hidden=true;const btn=$('#submitBtn');btn.disabled=true;btn.textContent='Sending…';
+  const done=res=>{btn.disabled=false;btn.textContent='Submit listing';
+    if(res&&res.ok===false){box.textContent=res.error||'Something went wrong. Please try again.';box.hidden=false;return}
+    f.reset();$('#dc').textContent='0';$('#catNote').hidden=true;$('#formView').hidden=true;$('#doneView').hidden=false;
+    if(res&&res.listing){items.push(res.listing);items.sort((a,b)=>a.business.localeCompare(b.business));renderChips();render()}};
+  const fail=()=>done({ok:false,error:'Couldn\'t send right now. Please check your connection and try again.'});
+  if(isGAS){google.script.run.withSuccessHandler(done).withFailureHandler(fail).submitListing(d)}
+  else if(isLive){fetch(API_URL,{method:'POST',body:JSON.stringify(d)}).then(r=>r.json()).then(done).catch(fail)}
+  else setTimeout(()=>done({ok:true}),600);
+});
+
+const loadFail=()=>{$('#grid').innerHTML='\x3cdiv class="empty" style="grid-column:1/-1">\x3ch3>Couldn\'t load the directory\x3c/h3>\x3cp>Please refresh the page to try again.\x3c/p>\x3c/div>'};
+if(isGAS){google.script.run.withSuccessHandler(init).withFailureHandler(loadFail).getDirectory()}
+else if(isLive){fetch(API_URL+'?api=list').then(r=>r.json()).then(init).catch(loadFail)}
+else{$('#demoNote').hidden=false;init({config:DEFAULTS,listings:DEMO.slice().sort((a,b)=>a.business.localeCompare(b.business))})}
+}
+</script>
+</body>
+</html>
